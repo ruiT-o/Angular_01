@@ -1,0 +1,73 @@
+<form (ngSubmit)="onSubmit(productForm)" #productForm="ngForm">
+  <div>
+    <input 
+    type="text" 
+    class="form-control" 
+    placeholder="Name" 
+    name="name" 
+    [(ngModel)]="product.name"
+    #name="ngModel"
+    required
+    >
+    <div >
+      @if (name.invalid && (name.dirty || name.touched)) {
+        <div class="alert alert-danger">
+          nombre es requerido</div>
+      }
+    </div>
+  </div>
+  
+  <div>
+    <input 
+    type="text"
+    class="form-control"
+    placeholder="Description" 
+    name="description" 
+    [(ngModel)]="product.description"
+    #description="ngModel"
+    required
+    >
+    <div>
+      @if (description.invalid && (description.dirty || description.touched)) {
+        <div class="alert alert-danger">descripcion es requerido</div>
+      }
+    </div>
+  </div>
+  
+  <div>
+    <input 
+    type="number"
+    class="form-control" 
+    placeholder="Price"
+    name="price" 
+    [(ngModel)]="product.price"
+    #price="ngModel"
+    required min="5"
+    >
+    <div>
+      @if (price.invalid && (price.dirty || price.touched)) {
+        <div class="alert alert-danger mt-1">
+
+          @if (price.errors?.['required']) {
+        <span>El precio es obligatorio.</span>
+      }
+
+      @if (price.errors?.['min']) {
+        <span>El precio mínimo debe ser 5.</span>
+      }
+
+
+        </div>
+      }
+    </div>
+  </div>
+  
+  <div>
+    <button [disabled]="!productForm.form.valid"   type="submit"  class="btn btn-primary my-2 mx-2">{{product.id  > 0? 'update': 'create'}}</button>
+    <!-- para bdesabilitar si hay errores en formulario por el nombtre del formulario -->
+    <button type="button" class="btn btn-success" (click)="clean()">Clean</button>
+  </div>
+</form>
+
+<hr>
+<p>Previsualización: {{ product.name }} - {{ product.price }}</p>
