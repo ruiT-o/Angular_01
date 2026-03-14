@@ -1,0 +1,10 @@
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    background-color: #ffffff;
+    background-image: radial-gradient(#bdb4b4 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+* {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+}

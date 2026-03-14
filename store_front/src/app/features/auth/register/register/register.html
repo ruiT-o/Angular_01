@@ -1,0 +1,67 @@
+<div class="register-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="register-card card">
+
+          <h2 class="register-title">Crear cuenta</h2>
+          <p class="register-subtitle">Únete a nuestra tienda</p>
+
+          <form (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="name"
+                name="name"
+                placeholder="Tu nombre"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                [(ngModel)]="email"
+                name="email"
+                placeholder="tu@email.com"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Contraseña</label>
+              <input
+                type="password"
+                class="form-control"
+                [(ngModel)]="password"
+                name="password"
+                placeholder="Mínimo 6 caracteres"
+              />
+            </div>
+
+            @if (errorMessage) {
+              <div class="alert alert-danger py-2 rounded-3">
+                {{ errorMessage }}
+              </div>
+            }
+
+            <button type="submit" class="btn-submit" [disabled]="loading">
+              @if (loading) {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+              }
+              Registrarse
+            </button>
+          </form>
+
+          <div class="login-link">
+            ¿Ya tienes cuenta?
+            <a routerLink="/auth/login">Inicia sesión</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

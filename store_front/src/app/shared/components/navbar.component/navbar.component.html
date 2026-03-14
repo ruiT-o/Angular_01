@@ -1,0 +1,78 @@
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+
+    <a class="navbar-brand" routerLink="/">
+      🛍️ Mi Tienda
+    </a>
+
+    <button class="navbar-toggler border-0" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+
+        <li class="nav-item">
+            <a class="nav-link" routerLink="/" 
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{exact: true}">
+                Catálogo
+            </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link cart-btn" routerLink="/cart"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{exact: true}">
+            🛒
+            @if (itemCount > 0) {
+              <span class="cart-badge">{{ itemCount }}</span>
+            }
+          </a>
+        </li>
+
+        @if (currentUser?.role === 'ADMIN') {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/admin"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{exact: true}">
+            
+            Panel Admin</a>
+          </li>
+        }
+
+        @if (!currentUser) {
+          <li class="nav-item ms-2">
+            <a class="nav-link btn-login" routerLink="/auth/login"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{exact: true}"
+            >
+              Iniciar sesión
+            </a>
+          </li>
+        }
+
+        @if (currentUser) {
+          <li class="nav-item ms-2">
+            <div class="dropdown">
+              <button class="btn btn-outline-secondary btn-sm dropdown-toggle"
+                style="border-radius: 8px;"
+                data-bs-toggle="dropdown">
+                {{ currentUser.name }}
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item text-danger" (click)="logout()">
+                    Cerrar sesión
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </li>
+        }
+
+      </ul>
+    </div>
+  </div>
+</nav>

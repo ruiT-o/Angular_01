@@ -1,0 +1,96 @@
+<div class="cart-wrapper">
+  <div class="container">
+    <h2 class="cart-title">Mi Carrito</h2>
+
+    @if (cart.length === 0) {
+      <div class="empty-cart">
+        <div class="empty-icon">🛍️</div>
+        <p>Tu carrito está vacío</p>
+        <a routerLink="/" class="btn-shop">Ver productos</a>
+      </div>
+    }
+
+    @if (cart && cart.length > 0) {
+      <div class="row">
+
+        <div class="col-lg-8">
+          @for (item of cart; track item.product.id) {
+            <div class="card cart-item">
+              <div class="card-body d-flex align-items-center gap-3 p-3">
+
+                @if (item.product.image) {
+                  <img [src]="item.product.image"
+                    class="cart-item-img" />
+                }
+
+                <div class="flex-grow-1">
+                  <p class="cart-item-name">{{ item.product.name }}</p>
+                  <p class="cart-item-price">S/. {{ item.product.price }}</p>
+                </div>
+
+                <div class="quantity-control">
+                  <button class="qty-btn"
+                    (click)="updateQuantity(item.product.id, item.quantity - 1)">
+                    −
+                  </button>
+                  <span class="qty-value">{{ item.quantity }}</span>
+                  <button class="qty-btn"
+                    (click)="updateQuantity(item.product.id, item.quantity + 1)">
+                    +
+                  </button>
+                </div>
+
+                <span class="item-total">
+                  S/. {{ item.product.price * item.quantity | number:'1.2-2' }}
+                </span>
+
+                <button class="btn-remove"
+                  (click)="removeItem(item.product.id)">
+                  ✕
+                </button>
+
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="col-lg-4">
+          <div class="summary-card card">
+            <p class="summary-title">Resumen del pedido</p>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>S/. {{ total | number:'1.2-2' }}</span>
+            </div>
+
+            <hr style="border-color: #f0f0f0;">
+
+            <div class="summary-total">
+              <span>Total</span>
+              <span>S/. {{ total | number:'1.2-2' }}</span>
+            </div>
+
+            <button class="btn-whatsapp" (click)="buyWhatsApp()">
+              📱 Comprar por WhatsApp
+            </button>
+
+            <button class="btn-clear" (click)="clearCart()">
+              Vaciar carrito
+            </button>
+
+            <div class="yape-section">
+              <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 8px;">
+                También puedes pagar con
+              </p>
+              <span class="yape-badge">💜 Yape</span>
+              <p class="yape-number">{{ yapeNumber }}</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    }
+
+  </div>
+</div>

@@ -1,0 +1,138 @@
+<div class="admin-wrapper">
+  <div class="container">
+
+    <div class="admin-header">
+      <h2 class="admin-title">Panel Admin</h2>
+      <button class="btn-new" (click)="showForm = !showForm">
+        {{ showForm ? '✕ Cancelar' : '+ Nuevo Producto' }}
+      </button>
+    </div>
+
+    @if (showForm) {
+      <div class="form-card card">
+        <p class="form-card-title">
+          {{ editingId ? '✏️ Editar Producto' : '📦 Nuevo Producto' }}
+        </p>
+
+        <form (ngSubmit)="onSubmit()">
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control"
+                [(ngModel)]="form.name" name="name" required />
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Precio (S/.)</label>
+              <input type="number" class="form-control"
+                [(ngModel)]="form.price" name="price" required />
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Stock</label>
+              <input type="number" class="form-control"
+                [(ngModel)]="form.stock" name="stock" required />
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Descripción</label>
+              <textarea class="form-control" rows="3"
+                [(ngModel)]="form.description" name="description"></textarea>
+            </div>
+
+            @if (!editingId) {
+              <div class="col-12">
+                <label class="form-label">Imágenes</label>
+                <input type="file" class="form-control"
+                  multiple accept="image/*"
+                  (change)="onImagesSelected($event)" />
+              </div>
+            }
+
+            @if (errorMessage) {
+              <div class="col-12">
+                <div class="alert alert-danger py-2 rounded-3">
+                  {{ errorMessage }}
+                </div>
+              </div>
+            }
+
+            <div class="col-12 d-flex gap-2">
+              <button type="submit" class="btn-submit" [disabled]="loading">
+                @if (loading) {
+                  <span class="spinner-border spinner-border-sm me-2"></span>
+                }
+                {{ editingId ? 'Actualizar' : 'Crear Producto' }}
+              </button>
+              <button type="button" class="btn-cancel" (click)="resetForm()">
+                Cancelar
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    }
+
+    <div class="card table-card">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Imagen</th>
+              <th>Nombre</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of products; track product.id) {
+              <tr>
+                <td>
+                  @if (product.images.length > 0) {
+                    <img [src]="product.images[0].url" class="product-thumb" />
+                  } @else {
+                    <div class="no-thumb">📦</div>
+                  }
+                </td>
+                <td><strong>{{ product.name }}</strong></td>
+                <td>S/. {{ product.price }}</td>
+                <td>{{ product.stock }}</td>
+                <td>
+                  @if (product.enabled) {
+                    <span class="badge-active">Activo</span>
+                  } @else {
+                    <span class="badge-inactive">Inactivo</span>
+                  }
+                </td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <button class="action-btn btn-edit"
+                      (click)="editProduct(product)" title="Editar">
+                      ✏️
+                    </button>
+                    <button class="action-btn"
+                      [class.btn-toggle-active]="product.enabled"
+                      [class.btn-toggle-inactive]="!product.enabled"
+                      (click)="toggleProduct(product.id)"
+                      [title]="product.enabled ? 'Desactivar' : 'Activar'">
+                      {{ product.enabled ? '🔴' : '🟢' }}
+                    </button>
+                    <button class="action-btn btn-delete"
+                      (click)="deleteProduct(product.id)" title="Eliminar">
+                      🗑️
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
